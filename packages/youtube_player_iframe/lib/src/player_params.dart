@@ -111,6 +111,8 @@ class YoutubePlayerParams {
   /// The user agent for the player.
   final String? userAgent;
 
+  final bool autoPlay;
+
   /// Defines player parameters for the youtube player.
   const YoutubePlayerParams({
     this.mute = false,
@@ -130,12 +132,13 @@ class YoutubePlayerParams {
     this.playsInline = true,
     this.strictRelatedVideos = false,
     this.userAgent,
+    this.autoPlay = false,
   });
 
   /// Creates [Map] representation of [YoutubePlayerParams].
   Map<String, dynamic> toMap() {
     return {
-      'autoplay': 1,
+      'autoplay': _boolean(autoPlay),
       'mute': _boolean(mute),
       'cc_lang_pref': captionLanguage,
       'cc_load_policy': _boolean(enableCaption),

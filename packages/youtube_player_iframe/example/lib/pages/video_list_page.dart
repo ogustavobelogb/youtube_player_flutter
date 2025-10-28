@@ -36,8 +36,10 @@ class _VideoListPageState extends State<VideoListPage> {
       (index) {
         final controller = YoutubePlayerController.fromVideoId(
           videoId: _videoIds[index],
-          autoPlay: false,
-          params: const YoutubePlayerParams(showFullscreenButton: true),
+          params: const YoutubePlayerParams(
+            showFullscreenButton: true,
+            autoPlay: false,
+          ),
         );
         controller.setFullScreenListener(
           (_) async {

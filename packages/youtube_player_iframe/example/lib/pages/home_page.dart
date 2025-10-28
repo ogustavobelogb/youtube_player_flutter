@@ -45,10 +45,12 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     _controller = YoutubePlayerController(
       params: const YoutubePlayerParams(
+        autoPlay: false,
         showControls: true,
         mute: false,
         showFullscreenButton: true,
         loop: false,
+        origin: 'https://np.com.sarbagyastha.youtube_player_iframe_example',
       ),
     );
 

@@ -94,8 +94,10 @@ class _FullscreenYoutubePlayerState extends State<FullscreenYoutubePlayer> {
     _controller = YoutubePlayerController.fromVideoId(
       videoId: widget.videoId,
       startSeconds: widget.startSeconds,
-      autoPlay: true,
-      params: const YoutubePlayerParams(showFullscreenButton: true),
+      params: const YoutubePlayerParams(
+        showFullscreenButton: true,
+        autoPlay: true,
+      ),
     )..setFullScreenListener((_) async {
         final currentTime = await _controller.currentTime;
         if (!mounted) return;

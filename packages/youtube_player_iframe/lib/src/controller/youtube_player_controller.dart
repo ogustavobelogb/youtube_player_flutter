@@ -77,14 +77,13 @@ class YoutubePlayerController implements YoutubePlayerIFrameAPI {
   factory YoutubePlayerController.fromVideoId({
     required String videoId,
     YoutubePlayerParams params = const YoutubePlayerParams(),
-    bool autoPlay = false,
     double? startSeconds,
     double? endSeconds,
   }) {
     final controller = YoutubePlayerController(
         params: params, key: videoId, initialVideoId: videoId);
 
-    if (autoPlay) {
+    if (params.autoPlay) {
       controller.loadVideoById(
         videoId: videoId,
         startSeconds: startSeconds,
